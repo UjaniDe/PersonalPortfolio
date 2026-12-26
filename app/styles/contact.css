@@ -1,0 +1,76 @@
+/* Contact: the street again, at night */
+.out {
+  position: relative;
+  background: #171516;
+  color: var(--paper);
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: calc(var(--bar) + 6vh) var(--gut) 24px;
+}
+.out > canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.out > *:not(canvas) {
+  position: relative;
+}
+.big {
+  z-index: 1;
+  width: fit-content;
+}
+.big h2 {
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: min(20.5vw, 29vh);
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+.big canvas {
+  position: absolute;
+  pointer-events: none;
+}
+.links {
+  list-style: none;
+  padding: 0;
+  width: min(100%, 640px);
+  background: #171516;
+}
+.links a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 2em;
+  text-decoration: none;
+  padding: 0.8em 0;
+  border-top: 1px solid #f6f1e6aa;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  transition: padding 0.35s var(--ease);
+}
+.links li:last-child a {
+  border-bottom: 1px solid #f6f1e6aa;
+}
+.links b {
+  font-weight: 600;
+}
+.links span {
+  overflow-wrap: anywhere;
+}
+.links a:hover {
+  padding-left: 0.7em;
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 30px;
+  font-size: 0.95rem;
+}
+.foot p {
+  background: #171516;
+}

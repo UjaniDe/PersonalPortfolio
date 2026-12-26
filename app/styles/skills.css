@@ -1,0 +1,116 @@
+/* Technologies, on a record in the study */
+.vinyl {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+.vinyl > canvas {
+  display: none;
+}
+.vinyl h2.pen {
+  color: var(--ink);
+  position: absolute;
+  text-align: center;
+  white-space: normal;
+  text-wrap: balance;
+  line-height: 1.04;
+  padding: 0.06em 0.1em 0.2em;
+}
+.vinyl h2 em {
+  font-style: normal;
+  color: color-mix(in srgb, var(--red) calc(var(--wet, 1) * 100%), var(--ink));
+}
+.sleeve {
+  position: absolute;
+  color: var(--ink);
+  line-height: 1.42;
+  transform-origin: 50% 100%;
+}
+.sleeve::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    #b8121a 31%,
+    #111 32%,
+    #111 34%,
+    #1c1c1d 35%,
+    #2b2b2d 52%,
+    #161617 53%,
+    #2a2a2c 74%,
+    #141415 75%,
+    #1f1f21 98%
+  );
+  outline: 1.5px solid var(--paper);
+  aspect-ratio: 1;
+  width: 92%;
+  right: -22%;
+  top: 50%;
+  translate: 0 -50%;
+}
+.sleeve > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75em 1em;
+  padding: 1.05em 1.15em;
+  background: var(--paper);
+  border: 1.4px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 3px 4px 0 #1f1f2024;
+}
+.sleeve ul {
+  list-style: none;
+  padding: 0;
+}
+.sleeve ul:last-child {
+  grid-column: 1/-1;
+  columns: 2;
+  column-gap: 1em;
+  border-top: 1px solid var(--ink);
+  padding-top: 0.65em;
+}
+.sleeve button {
+  display: block;
+  width: 100%;
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+.sleeve [aria-current] button,
+.sleeve button:hover {
+  color: var(--red);
+}
+.sleeve [aria-current] button {
+  font-weight: 650;
+}
+.sleeve.wall::before {
+  display: none;
+}
+.sleeve.wall > div {
+  grid-template-columns: auto auto auto;
+  justify-content: space-between;
+  box-shadow: 3px 4px 0 #1f1f2024;
+}
+.sleeve.wall ul:last-child {
+  grid-column: auto;
+  columns: auto;
+  border: 0;
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl {
+    position: relative;
+    visibility: visible;
+    height: 100svh;
+    min-height: 600px;
+    overflow: hidden;
+  }
+  .vinyl > canvas {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+}
