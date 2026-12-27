@@ -1,30 +1,126 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-html, body {
-  height: 100%;
-  overflow: hidden;
+/* Ink on white paper, one red, and lamplight. The drawings are made in lib/sketch, the scrolling in lib/stage. */
+:root {
+  color-scheme: light;
+  --white: #fff;
+  --off: #f3f1ec;
+  --bone: #f7f4ec;
+  --paper: #faf7f0;
+  --ink: #1f1f20;
+  --soft: #5c5b58;
+  --red: #b8121a;
+  --pen: var(--font-pen), "Snell Roundhand", cursive;
+  --type: var(--font-type), "Courier New", monospace;
+  --sans: var(--font-sans), "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(0.62, 0, 0.16, 1);
+  --gut: max(4vw, 20px);
+  --bar: 52px;
 }
-
-body {
-  background-color: #1a1a18;
-  color: #e8e0d5;
-  font-family: sans-serif;
-}
-
-.section {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  overflow-y: auto;
-  padding: 4rem 6vw;
-}
-
 * {
-  cursor: none !important;
+  box-sizing: border-box;
+  margin: 0;
+  min-width: 0;
+}
+html {
+  scroll-padding-top: var(--bar);
+}
+body {
+  background: var(--white);
+  color: var(--ink);
+  font: 400 17px/1.55 var(--sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+canvas {
+  display: block;
+}
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+h2.pen {
+  font: 400 clamp(5rem, 13vw, 11rem)/1 var(--pen);
+  color: color-mix(in srgb, var(--red) calc(var(--wet, 1) * 100%), var(--ink));
+  white-space: nowrap;
+}
+
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: var(--bar);
+  background: var(--hb, transparent);
+  color: var(--hc, var(--ink));
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--grain);
+  mix-blend-mode: multiply;
+  opacity: var(--hg, 0);
+  transition: opacity 0.3s;
+}
+.bar nav {
+  position: relative;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--gut);
+}
+.bar a {
+  text-decoration: none;
+  font-weight: 500;
+  font-size: clamp(0.86rem, 1.1vw, 1rem);
+  padding: 12px 0;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 0 1.5px no-repeat;
+  transition: background-size 0.35s var(--ease);
+}
+.bar a[aria-current],
+.bar a:hover {
+  background-size: 100% 1.5px;
+}
+
+/* a word written out from left to right */
+.write {
+  animation: write 0.9s var(--ease) both;
+}
+@keyframes write {
+  from {
+    clip-path: inset(-30% 100% -30% -5%);
+  }
+  to {
+    clip-path: inset(-30% -10% -30% -5%);
+  }
+}
+
+/* without motion the page is a set of still pictures, one under the other */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
 }

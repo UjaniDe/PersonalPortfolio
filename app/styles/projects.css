@@ -1,0 +1,120 @@
+/* Projects: a list on the left, a polaroid on the right */
+.proj {
+  background: var(--off);
+  padding: clamp(70px, 13vh, 140px) var(--gut) clamp(80px, 14vh, 150px);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0 clamp(40px, 7vw, 120px);
+  align-items: start;
+}
+.proj h2 {
+  margin-bottom: 0.3em;
+}
+.list {
+  list-style: none;
+  padding: 0;
+  border-bottom: 1px solid var(--ink);
+}
+.list button {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.72em 0;
+  border-top: 1px solid var(--ink);
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.2;
+  transition:
+    color 0.2s,
+    padding 0.35s var(--ease);
+}
+.list small {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--soft);
+}
+.list button[aria-expanded="true"] {
+  color: var(--red);
+  padding-left: 0.7em;
+}
+.list button[aria-expanded="true"] small {
+  color: var(--red);
+}
+.blurb {
+  margin-top: 1.6em;
+  min-height: 9.6em;
+  max-width: 33em;
+}
+.blurb p + p {
+  margin-top: 0.8em;
+  color: var(--soft);
+}
+.blurb a {
+  color: var(--red);
+  font-weight: 500;
+  text-underline-offset: 0.25em;
+}
+.view {
+  position: relative;
+  margin-top: clamp(0px, 3vh, 40px);
+  background: #fff;
+  padding: 2.6% 2.6% 0;
+  box-shadow:
+    0 1px 2px #3b342824,
+    0 20px 46px -12px #3b342845;
+  transform: rotate(1.1deg);
+}
+.view .pic {
+  position: relative;
+  aspect-ratio: 4/3;
+  background: #c9cbca;
+  overflow: hidden;
+}
+.view img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.view img.on {
+  opacity: 1;
+  animation: develop 1.6s ease-out both;
+}
+.view img.whole {
+  object-fit: contain;
+  padding: 5% 0;
+}
+@keyframes develop {
+  from {
+    filter: brightness(1.75) contrast(0.22);
+  }
+}
+.view .over {
+  position: relative;
+  font: 400 clamp(3.6rem, 6.6vw, 6.2rem)/1 var(--pen);
+  color: color-mix(in srgb, var(--red) calc(var(--wet, 1) * 100%), var(--ink));
+  white-space: nowrap;
+  margin-top: 0.02em;
+  padding: 0 0.2em 0.3em 0.16em;
+}
+
+@media (max-width: 760px) {
+  .proj {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+  .blurb {
+    min-height: 0;
+  }
+  .view {
+    margin: 0 0 30px;
+  }
+  .view .over {
+    font-size: 15vw;
+  }
+}
