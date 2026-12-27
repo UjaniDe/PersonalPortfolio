@@ -1,0 +1,216 @@
+/* Experience and Projects: one round glass that fills the screen, and the words that roll up over it.
+   lib/stage/route.js reads its timing from the gaps between the words here. */
+.lens {
+  position: relative;
+  z-index: 2;
+  /* it opens over the last still screen of the walk */
+  margin-top: -200svh;
+  color: #ff9730;
+  pointer-events: none;
+  --txt: clamp(19px, min(2.02vw, 3.57svh), 36px);
+  --col: min(39vw, 20.7 * var(--txt));
+}
+/* black behind it, for the moment before it is drawn */
+.lens::before {
+  content: "";
+  position: absolute;
+  inset: 200svh 0 0;
+  background: #060709;
+  z-index: -2;
+}
+.eye {
+  position: sticky;
+  top: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  margin-bottom: calc(100svh - 100lvh);
+}
+.lens section {
+  scroll-margin-top: calc(var(--bar) * -1);
+}
+.title {
+  height: 100svh;
+  display: grid;
+  place-items: center;
+}
+.lens h2.pen {
+  font-size: clamp(6.5rem, 16vw, 16rem);
+  color: #c3141d;
+  -webkit-text-stroke: 0.055em var(--paper);
+  paint-order: stroke fill;
+  padding: 0.1em;
+}
+.lens article {
+  width: var(--col);
+  margin-top: 111svh;
+  margin-left: 9.5vw;
+  font: 800 var(--txt) / 1.16 var(--sans);
+  font-stretch: 125%;
+  pointer-events: auto;
+}
+.lens article:nth-of-type(even) {
+  margin-left: calc(90vw - var(--col));
+}
+.title + article {
+  margin-top: 73svh;
+}
+#projects {
+  --col: min(35vw, 18.6 * var(--txt));
+  margin-top: 68svh;
+  padding-bottom: 145svh;
+}
+#projects article {
+  margin-top: 171svh;
+}
+#projects .title + article {
+  margin-top: 143svh;
+}
+/* the glass shows these words itself, bent */
+.lens.live article {
+  color: transparent;
+}
+.lens .still,
+.lens .photo {
+  display: none;
+}
+.lens h3 {
+  font: inherit;
+  font-stretch: inherit;
+  font-size: min(3.17em, var(--col) / (var(--n) * 0.66));
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.lens ul {
+  list-style: none;
+  padding: 0;
+}
+.lens li {
+  margin-top: 1.15em;
+}
+.lens p {
+  font-size: 1.08em;
+  margin-top: 0.88em;
+}
+.lens p.meta {
+  font-size: 0.84em;
+  margin-top: 1.05em;
+}
+.lens h3 + p.meta {
+  font-size: 0.93em;
+  margin-top: 0.44em;
+}
+.lens p.small {
+  font-size: 0.73em;
+  font-weight: 700;
+  margin-top: 0.24em;
+}
+.lens a {
+  display: inline-block;
+  outline-color: #ff9730;
+}
+
+/* words below the picture */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .lens,
+  #projects {
+    --col: min(100vw - 44px, 34em);
+  }
+  .lens article,
+  .lens article:nth-of-type(even) {
+    margin-inline: auto;
+    font-size: clamp(19px, 2.5vw, 26px);
+  }
+  .lens article {
+    margin-top: 87svh;
+  }
+  #projects {
+    margin-top: 44svh;
+  }
+  #projects article {
+    margin-top: 147svh;
+  }
+  .lens h3 {
+    font-size: min(2.42em, var(--col) / (var(--n) * 0.66));
+  }
+  .lens h3 + p.meta {
+    font-size: 1em;
+  }
+  .lens p.small {
+    font-size: 0.78em;
+  }
+  /* the Tab key brings it to the dark half */
+  .lens.live a {
+    scroll-margin-top: 60svh;
+  }
+}
+
+/* Without the glass: a dark page with a picture beside each block of words. It is a still from the drawing when
+   there is only no motion, and a photograph when there is no WebGL 2 either. */
+.lens.plain {
+  margin-top: -100svh;
+  background: #0b1030;
+  padding: calc(var(--bar) + 6vh) var(--gut) 12vh;
+  pointer-events: auto;
+}
+.plain::before,
+.plain .eye {
+  display: none;
+}
+.plain section {
+  scroll-margin-top: 0;
+}
+.plain .title {
+  height: auto;
+  place-items: start;
+}
+.lens.plain h2.pen {
+  font-size: clamp(5rem, 13vw, 11rem);
+}
+.lens.plain article,
+.lens.plain #projects article {
+  width: auto;
+  max-width: 1400px;
+  margin: 10vh auto 0;
+  display: grid;
+  gap: 32px 5vw;
+  --col: min(39vw, 600px);
+}
+.lens.plain #projects {
+  margin-top: 16vh;
+  padding: 0;
+}
+.plain .photo,
+.stills .still {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.stills .still {
+  aspect-ratio: 16/9;
+}
+.stills .photo {
+  display: none;
+}
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  .lens.plain article:has(.photo),
+  .lens.stills article {
+    grid-template-columns: 55fr 45fr;
+    align-items: center;
+  }
+  .plain .words {
+    font-size: 0.8em;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .lens.plain article,
+  .lens.plain #projects article {
+    --col: calc(100vw - 2 * var(--gut));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lens.plain {
+    margin-top: 0;
+  }
+}

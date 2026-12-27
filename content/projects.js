@@ -3,6 +3,8 @@ import portal from '@/assets/projects/portal.jpg';
 import reiterate from '@/assets/projects/reiterate.jpg';
 import sahasini from '@/assets/projects/sahasini.jpg';
 
+// Each has a room of its own in the couture house, see lib/lens/workrooms.js. `kind` is on the plate under its
+// picture there.
 export const projects = [
   {
     title: 'Reiterate',
@@ -40,6 +42,5 @@ export const projects = [
     tech: 'ESP32, C++, Arduino IoT Cloud',
     image: collision,
     alt: 'A laptop, breadboard and ultrasonic sensors held up by hand',
-    whole: true, // show the whole picture rather than cropping it
   },
 ];

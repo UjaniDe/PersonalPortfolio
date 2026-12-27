@@ -1,4 +1,5 @@
-/* Ink on white paper, one red, and lamplight. The drawings are made in lib/sketch, the scrolling in lib/stage. */
+/* Ink on white paper, one red, and lamplight. The drawings are made in lib/sketch and lib/lens, the scrolling in
+   lib/stage. */
 :root {
   color-scheme: light;
   --white: #fff;
@@ -6,7 +7,6 @@
   --bone: #f7f4ec;
   --paper: #faf7f0;
   --ink: #1f1f20;
-  --soft: #5c5b58;
   --red: #b8121a;
   --pen: var(--font-pen), "Snell Roundhand", cursive;
   --type: var(--font-type), "Courier New", monospace;
@@ -69,10 +69,7 @@ h2.pen {
   z-index: 40;
   height: var(--bar);
   background: var(--hb, transparent);
-  color: var(--hc, var(--ink));
-  transition:
-    background-color 0.3s,
-    color 0.3s;
+  transition: background-color 0.3s;
 }
 .bar::before {
   content: "";
@@ -92,12 +89,15 @@ h2.pen {
   padding: 0 var(--gut);
 }
 .bar a {
+  color: var(--hc, var(--ink));
   text-decoration: none;
   font-weight: 500;
   font-size: clamp(0.86rem, 1.1vw, 1rem);
   padding: 12px 0;
   background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 0 1.5px no-repeat;
-  transition: background-size 0.35s var(--ease);
+  transition:
+    background-size 0.35s var(--ease),
+    color 0.3s;
 }
 .bar a[aria-current],
 .bar a:hover {

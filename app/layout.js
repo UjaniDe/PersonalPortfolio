@@ -3,8 +3,7 @@ import { intro } from '@/content/site';
 import './globals.css';
 import './styles/walk.css';
 import './styles/skills.css';
-import './styles/experience.css';
-import './styles/projects.css';
+import './styles/lens.css';
 import './styles/contact.css';
 
 // All three are under the Open Font License, see fonts/OFL.txt. Ujani Pen is this site's own hand.

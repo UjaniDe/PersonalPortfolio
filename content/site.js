@@ -25,7 +25,7 @@ export const skills = [
 
 export const skillNames = skills.flatMap((s) => s.names);
 
-// `id` also picks the figure drawn beside the job, see lib/sketch/models.js. **Double stars** make bold.
+// Each job has a picture over the desk in the blue room, see lib/lens/office.js. **Double stars** make bold.
 export const jobs = [
   {
     id: 'nic',
@@ -33,7 +33,6 @@ export const jobs = [
     role: 'Software Development Intern',
     org: 'National Informatics Centre (NIC), MeitY',
     when: 'May 2026 – July 2026',
-    summary: 'A government scholarship app for 100,000+ students, built from scratch.',
     points: [
       'Shipped **Taruner Swapno**, a Flutter and Node.js/PostgreSQL government scholarship app built from scratch to serve **100,000+** Class 11 students across the state with zero downtime.',
       'Secured Aadhaar identity verification via West Bengal’s UDIN API, protecting 100% of user records with JWT authentication, SHA‑256 hashing and client-side Verhoeff checksums.',
@@ -46,7 +45,6 @@ export const jobs = [
     role: 'Software Development Intern',
     org: 'BITS Sarthi',
     when: 'Apr 2025 – Aug 2025',
-    summary: 'Mock tests, payments and analytics for BITSAT/JEE aspirants.',
     points: [
       'Built and maintained the **React** frontend of **bitssarthi.in**, an ed-tech platform for BITSAT/JEE aspirants: mock test delivery, authentication, and checkout for plans from ₹49/test to ₹5K packages via Razorpay.',
       'Developed the **Delta‑20** cohort’s analytics dashboard, showing per-question timing, chapter-wise accuracy and weak areas, on a platform that reached **>90%** client satisfaction and **₹10L+** in revenue.',

@@ -1,63 +1,29 @@
-'use client';
-
 import Image from 'next/image';
-import { useState } from 'react';
 import { projects } from '@/content/projects';
 
+// The couture house: a room for each project, with its picture on the wall.
 export default function Projects() {
-  const [current, setCurrent] = useState(1);
-  const project = projects[current];
-
   return (
-    <section className="proj" id="projects">
-      <div>
+    <section id="projects">
+      <div className="title">
         <h2 className="pen">Projects</h2>
-        <ul className="list">
-          {projects.map(({ title, kind }, i) => (
-            <li key={title}>
-              <button
-                type="button"
-                aria-controls="project"
-                aria-expanded={i === current}
-                onClick={() => setCurrent(i)}
-                onPointerEnter={(e) => e.pointerType === 'mouse' && setCurrent(i)}
-              >
-                {title}
-                <small>{kind}</small>
-              </button>
-            </li>
-          ))}
-        </ul>
-        <div className="blurb" id="project" aria-live="polite">
-          <p>{project.about}</p>
-          <p>{project.tech}</p>
-          {project.code && (
-            <p>
-              <a href={project.code}>See the code on GitHub</a>
-            </p>
-          )}
-        </div>
       </div>
-
-      <div className="view">
-        <div className="pic">
-          {projects.map(({ title, image, alt, whole }, i) => (
-            <Image
-              key={title}
-              src={image}
-              alt={alt}
-              fill
-              sizes="(max-width: 760px) 92vw, 52vw"
-              className={[i === current && 'on', whole && 'whole'].filter(Boolean).join(' ')}
-              aria-hidden={i !== current}
-            />
-          ))}
-        </div>
-        {/* a new key writes the title out again */}
-        <div key={current} className="over write" aria-hidden="true">
-          {project.title}
-        </div>
-      </div>
+      {projects.map(({ title, about, tech, code, image, alt }) => (
+        <article key={title}>
+          <canvas className="still" role="img" aria-label={alt} />
+          <Image className="photo" src={image} alt={alt} sizes="(max-width: 760px) 92vw, 46vw" />
+          <div className="words">
+            <h3 style={{ '--n': title.length }}>{title}</h3>
+            <p>{about}</p>
+            <p className="meta">{tech}</p>
+            {code && (
+              <p className="meta">
+                <a href={code}>See the code on GitHub</a>
+              </p>
+            )}
+          </div>
+        </article>
+      ))}
     </section>
   );
 }
